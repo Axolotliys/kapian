@@ -7953,7 +7953,7 @@ const cases3=[
 ['车','В такси','Назови адрес и узнай стоимость.','你要去哪儿？|Nǐ yào qù nǎr?|Куда едем?|我要去机场。|去,到,站,机场|你赶时间吗？|Nǐ gǎn shíjiān ma?|Вы торопитесь?|不赶时间。|赶,是,不,急|到了。|Dào le.|Приехали.|多少钱？|钱,多少'],
 ['果','Покупки','Выбери фрукт, количество и оплату.','想买点什么？|Xiǎng mǎi diǎn shénme?|Что хотите купить?|我想买苹果。|果,蕉,橙,梨,桃|要几个？|Yào jǐ ge?|Сколько штук?|三个。|个,一,两,三,四,五|怎么付款？|Zěnme fùkuǎn?|Как будете платить?|用现金。|现金,卡,微信,支付宝']
 ].map(([symbol,name,goal,data])=>{let a=data.split('|');return {symbol,name,goal,steps:[0,5,10].map(i=>({zh:a[i],py:a[i+1],ru:a[i+2],hint:a[i+3],words:a[i+4].split(',')}))}})
-let lesson3=0,mode3='guide',level3='HSK 1',session3,model3,rec3,custom3='',auto3=false;
+let lesson3=0,mode3='guide',level3='HSK 1',session3,model3,rec3,custom3='',auto3=!!window.Android?.ttsOk;
 const log3=()=>S.mentorLog??={days:[],history:[],saved:[]};
 function restart3(){
  let topic=cases3[lesson3],first=topic?.steps[0]||{zh:'你好，我们开始吧！',py:'Nǐ hǎo, wǒmen kāishǐ ba!',ru:'Привет, давай начнём!',hint:'你好！'};
@@ -8896,6 +8896,11 @@ async function work5(){
  }
  }finally{batch5.processing=false;summary5()}
 }
+window.kapianCameraPhoto=encoded=>{
+ if(route.name!=='import5')return;
+ const bytes=Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0));
+ files5([new File([bytes],'camera.jpg',{type:'image/jpeg'})]);
+};
 function files5(list){
  if(batch5.busy)return;
  let a=Array.from(list).map(f=>({...entry5(),file:f,pending:true,label:'В очереди · '+f.name}));if(!a.length)return;add5(a);work5()
@@ -8948,7 +8953,7 @@ VIEWS.import5.mount=()=>{
  $('#deck5').onchange=e=>{batch5.deck=e.target.value;newDeck.hidden=!!batch5.deck;summary5()};
  $('#name5').oninput=e=>batch5.title=e.target.value;
  $('#browse5').onclick=()=>$('#files5').click();
- $('#take5').onclick=()=>$('#camera5').click();
+ $('#take5').onclick=()=>{if(window.Android?.takePhoto)Android.takePhoto();else $('#camera5').click()};
  $('#camera5').onchange=e=>{files5(e.target.files);e.target.value=''};
  $('#files5').onchange=e=>{files5(e.target.files);e.target.value=''};
  function paste(e){
