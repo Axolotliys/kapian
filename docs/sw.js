@@ -1,4 +1,4 @@
-const cacheName = 'kapian-mobile-v1';
+const cacheName = 'kapian-mobile-v2';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(['./index.html', './py.js'])));
 });
@@ -17,3 +17,4 @@ self.addEventListener('fetch', event => {
     }));
   }
 });
+
